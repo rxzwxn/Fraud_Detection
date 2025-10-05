@@ -1,61 +1,42 @@
-# Fraud Detection
+# Fraud Detection (small demo)
 
-A small Python project for detecting fraudulent transactions using tabular transaction data. This repository includes data preprocessing, feature engineering, model training, evaluation, and simple inference utilities.
+A small Python project for surfacing potential fraudulent transactions / unusual records in tabular transaction data. The repo includes a simple analysis script that clusters free-text summaries to surface outliers, a minimal Streamlit viewer, and a tiny smoke test.
 
-## Contents
-- `data/` — place raw and processed datasets here (CSV files).
-- `notebooks/` — exploratory analysis and experiments.
-- `src/` — preprocessing, training, and inference code.
-- `models/` — saved model artifacts.
-- `requirements.txt` — Python dependencies.
-- `README.md` — this file.
+Requirements
+- Python 3.8+
+- See requirements.txt (pandas, scikit-learn, streamlit, transformers, torch)
 
-## Quickstart
+Quick install
+1. Create venv:
+   python -m venv .venv
+   .venv\Scripts\activate
+2. Install:
+   pip install -r requirements.txt
 
-1. Create a virtual environment and install dependencies:
-    ```
-    python -m venv .venv
-    .venv\Scripts\activate   # Windows
-    source .venv/bin/activate  # macOS/Linux
-    pip install -r requirements.txt
-    ```
+How to run
+- Analyze data (clusters summaries and writes results):
+  python analyze.py
+  Input: data/test_df.csv
+  Output: data/clustered_output.csv
 
-2. Prepare data:
-    - Place raw CSV(s) in `data/raw/`.
-    - Run preprocessing:
-      ```
-      python src/preprocess.py --input data/raw/transactions.csv --output data/processed/train.csv
-      ```
+- Open Streamlit viewer:
+  streamlit run app.py
+  (expects data/clustered_output.csv in repository root)
 
-3. Train a model:
-    ```
-    python src/train.py --data data/processed/train.csv --model-out models/fraud_model.pkl
-    ```
+- Quick test (prints head of test data):
+  python test.py
 
-4. Run inference on new data:
-    ```
-    python src/inference.py --model models/fraud_model.pkl --input data/new_transactions.csv --output results/predictions.csv
-    ```
+Files
+- analyze.py — TF-IDF + KMeans clustering to group "Summary" text and flag unusual patterns.
+- app.py — tiny Streamlit app to display clustered results.
+- test.py — simple CSV read check.
+- data/test_df.csv — sample tabular data (id, Transcript, Summary, Date, ...).
+- data/clustered_output.csv — produced by analyze.py.
+- requirements.txt — dependencies.
 
-## Evaluation
-- Scripts compute common metrics: accuracy, precision, recall, F1, and ROC AUC.
-- Check `src/evaluate.py` or notebooks for visualizations and detailed reports.
+Notes
+- This is a lightweight demo for exploration, not a production fraud classifier.
+- Tune vectorizer / clustering parameters and add labeled models for production use.
 
-## Configuration
-- Tweak hyperparameters and paths in `config.yaml` or command-line flags supported by the scripts.
-
-## Testing
-- Unit tests (if present) live under `tests/`.
-- Run:
-  ```
-  pytest
-  ```
-
-## Contributing
-- Open issues or pull requests with clear descriptions and reproducible steps.
-- Follow code style and add tests for new functionality.
-
-## License
-MIT License — see `LICENSE` for details.
-
-Maintainers: project team (add names or contact info here)
+License
+- MIT (add a LICENSE file if needed)
